@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm / Sửa bác sĩ</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Thêm / Sửa bác sĩ</h2>
+
+    <form th:action="@{/admin/doctor/save}" method="post" th:object="${doctor}">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <label>Tên bác sĩ</label>
+        <input type="text" th:field="*{name}" required/>
+
+        <label>Ảnh (URL)</label>
+        <input type="text" th:field="*{image}"/>
+
+        <label>Chuyên khoa</label>
+        <input type="text" th:field="*{specialty}"/>
+
+        <label>Khoa</label>
+        <select th:field="*{department}">
+            <option th:each="d : ${departments}"
+                    th:value="${d}"
+                    th:text="${d.name}">
+            </option>
+        </select>
+
+        <button type="submit">Lưu</button>
+
+    </form>
+</div>
+
+</body>
+</html>

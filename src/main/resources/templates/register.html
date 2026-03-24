@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Đăng ký</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+        }
+
+        .form-container {
+            width: 350px;
+            margin: 80px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Đăng ký tài khoản</h2>
+
+    <form th:action="@{/register}" method="post" th:object="${patient}">
+
+        <input type="text" th:field="*{username}" placeholder="Username" required/>
+
+        <input type="password" th:field="*{password}" placeholder="Password" required/>
+
+        <input type="email" th:field="*{email}" placeholder="Email" required/>
+
+        <button type="submit">Đăng ký</button>
+    </form>
+</div>
+
+</body>
+</html>

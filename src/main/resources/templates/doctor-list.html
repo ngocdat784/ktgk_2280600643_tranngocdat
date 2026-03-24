@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý bác sĩ</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .top-bar {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-add { background: #2ecc71; }
+        .btn-edit { background: #f39c12; }
+        .btn-delete { background: #e74c3c; }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+        }
+
+        .actions {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .empty {
+            text-align: center;
+            margin-top: 50px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Quản lý bác sĩ</h2>
+
+<div class="top-bar">
+    <a href="/admin/doctor/add" class="btn btn-add">+ Thêm bác sĩ</a>
+</div>
+
+<div th:if="${#lists.isEmpty(doctorList)}" class="empty">
+    Không có bác sĩ nào!
+</div>
+
+<div class="container">
+    <div class="card" th:each="doc : ${doctorList}">
+        
+        <img th:src="${doc.image}"/>
+
+        <h3 th:text="${doc.name}"></h3>
+
+        <p><b>Chuyên khoa:</b> <span th:text="${doc.specialty}"></span></p>
+        <p><b>Khoa:</b> <span th:text="${doc.department.name}"></span></p>
+
+        <div class="actions">
+            <a th:href="@{/admin/doctor/edit/{id}(id=${doc.id})}" class="btn btn-edit">Sửa</a>
+
+            <a th:href="@{/admin/doctor/delete/{id}(id=${doc.id})}" 
+               class="btn btn-delete"
+               onclick="return confirm('Xóa bác sĩ này?')">
+               Xóa
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
